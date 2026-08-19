@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ff9a00" />
+  <title>Manna Kampus — Price Checker</title>
+  
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Sora:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <aside class="sim-panel">
+    <div>Simulasi Scan (Tap untuk tes)</div>
+    <div id="sim-buttons"></div>
+  </aside>
+
+  <main id="app">
+
+    <div id="screen-idle" class="screen">
+      <header class="header">
+        <div class="header-orb"></div>
+        <div class="brand">
+          <div class="brand-logo-wrap"><img src="assets/logo.png" alt="Manna Kampus" class="header-logo" /></div>
+          <div class="brand-sub dark">PRICE CHECKER</div>
+        </div>
+        <div class="date-time">
+          <div class="date-line">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span class="date-text"></span>
+          </div>
+          <div class="time-line">
+            <span class="clock-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+            <span class="time-text"></span>
+          </div>
+        </div>
+      </header>
+      
+      <section class="banner-wrap">
+        <div class="image-card"><img src="assets/banner.jpg" alt="Promo" /></div>
+      </section>
+      
+      <section class="cta-wrap">
+        <div class="scan-cta">
+          <i class="bubble left"></i><i class="bubble right"></i>
+          <div class="scanner-box">
+            <b></b>
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" x2="17" y1="12" y2="12"/></svg>
+          </div>
+          <div class="cta-copy">
+            <strong>CEK HARGA DI SINI</strong>
+            <span>Arahkan barcode barang ke sinar scanner</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="screen-percent" class="screen">
+      <header class="header">
+        <div class="header-orb"></div>
+        <div class="brand">
+          <div class="brand-logo-wrap"><img src="assets/logo.png" alt="Manna Kampus" class="header-logo" /></div>
+          <div class="brand-sub dark">PRICE CHECKER</div>
+        </div>
+        <div class="date-time">
+          <div class="date-line"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="date-text"></span></div>
+          <div class="time-line">
+            <span class="clock-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+            <span class="time-text"></span>
+          </div>
+        </div>
+      </header>
+      
+      <div class="progress"><i></i></div>
+      
+      <main class="percent-main">
+        <section class="percent-card">
+          <div class="percent-left">
+            <span class="ghost-percent" id="pct-ghost"></span>
+            <p>Nama Produk</p>
+            <h1 id="pct-name"></h1>
+            <div class="code-grid">
+              <div><small>SKU / PLU</small><b id="pct-sku"></b></div>
+              <div><small>Barcode</small><b id="pct-barcode"></b></div>
+            </div>
+            <div class="period">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <div><small>Periode Promo</small><b id="pct-period"></b></div>
+            </div>
+          </div>
+          <div class="percent-right">
+            <div>
+              <p>Harga Normal</p>
+              <strong id="pct-normal"></strong>
+            </div>
+            <hr/>
+            <div class="discount-card">
+              <i></i>
+              <span class="discount-pill">DISKON</span>
+              <b id="pct-discount"></b>
+              <em>dari harga normal</em>
+            </div>
+          </div>
+        </section>
+      </main>
+      
+      <section class="percent-banner"><img src="assets/banner2.jpg" alt="Informasi promo" /></section>
+    </div>
+
+    <div id="screen-standard" class="screen">
+      <div class="standard-wrap">
+        <div class="standard-card">
+          
+          <section class="orange-side">
+            <i class="circle-a"></i><i class="circle-b"></i>
+            <div class="side-brand">
+              <div class="brand">
+                <div class="brand-logo-wrap"><img src="assets/logo.png" alt="Manna Kampus" class="header-logo" /></div>
+                <div class="brand-sub dark">PRICE CHECKER</div>
+              </div>
+            </div>
+            <div class="image-area">
+              <div class="product-image">
+                <span class="promo-badge" id="std-badge" style="display:none;"></span>
+                <img id="std-img" src="" alt="Produk" />
+              </div>
+            </div>
+            <div class="side-codes">
+              <div><small>SKU / PLU</small><b id="std-sku"></b></div>
+              <div><small>Barcode</small><b id="std-barcode"></b></div>
+            </div>
+          </section>
+
+          <section class="white-side">
+            <div class="white-top">
+              <span class="date-text"></span>
+              <b><span class="clock-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span> <span class="time-text"></span></b>
+            </div>
+            <div class="progress"><i></i></div>
+            
+            <div class="name-block">
+              <p>Nama Produk</p>
+              <h1 id="std-name"></h1>
+            </div>
+            <hr class="wide-rule"/>
+            
+            <div class="pricing-content">
+              
+              <div id="std-promo-box" class="promo-price-box" style="display:none;">
+                <i></i>
+                <div class="normal-price-wrapper">
+                  <span>Harga Normal: <b id="std-promo-normal"></b></span>
+                </div>
+                <p>🔥 <span>Harga Promo</span></p>
+                <strong id="std-promo-price"></strong>
+                <div class="savings-wrapper">
+                  <em id="std-savings"></em>
+                </div>
+              </div>
+
+              <div id="std-pct-box" class="promo-price-box" style="display:none;">
+                <i></i>
+                <div class="normal-price-wrapper">
+                  <span>Harga Normal: <b id="std-pct-normal"></b></span>
+                </div>
+                <p>🔥 <span>Diskon</span></p>
+                <strong id="std-pct-value"></strong>
+              </div>
+
+              <div id="std-normal-box" class="normal-price-box" style="display:none;">
+                <p>Harga Normal</p>
+                <strong id="std-normal-only"></strong>
+              </div>
+
+              <div class="info-row" id="std-info-row" style="display:none;">
+                <div>
+                  <p>Periode Promo</p>
+                  <span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <b id="std-period"></b>
+                  </span>
+                </div>
+                <div id="std-alloc-box" class="allocation">
+                  <p>Sisa Alokasi</p>
+                  <span><b id="std-alloc"></b> Pcs</span>
+                </div>
+              </div>
+              
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+  
+  <script src="script.js"></script>
+</body>
+</html>
