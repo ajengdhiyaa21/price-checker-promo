@@ -15,7 +15,7 @@ const PRODUCTS = [
   { barcode: "8997010301004", sku: "PLU-30192847", name: "Pop Mie Tori Miso 77Gr", image: null, normalPrice: 5140, promoPrice: null, allocation: null, promoPeriod: "01 – 31 Agustus 2026", discountPct: 15, promoType: "percentage", scenario: "Diskon % + Banner Lebar" }
 ];
 
-let timer = null, buffer = "", lastKey = 0;
+let timer = null, idleSliderTimer = null, buffer = "", lastKey = 0;
 
 const money = n => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(n);
 
@@ -43,7 +43,20 @@ function showScreen(screenId) {
 
 function startIdle() {
   clearTimeout(timer);
+  clearInterval(idleSliderTimer);
   showScreen('screen-idle');
+
+  const slides = document.querySelectorAll('#idle-slider .idle-slide');
+  let current = 0;
+  slides.forEach((slide, index) => slide.classList.toggle('active', index === 0));
+
+  if (slides.length > 1) {
+    idleSliderTimer = setInterval(() => {
+      slides[current].classList.remove('active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('active');
+    }, 7000);
+  }
 }
 
 function startActive(p) {
